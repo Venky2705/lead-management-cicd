@@ -29,11 +29,11 @@ jobs:
         run: |
           python -m pytest -v
 
-      - name: Build Docker Image
+            - name: Build Docker Image
         run: |
           docker build -t lead-management-cicd:v1 .
 
-          - name: Login to Docker Hub
+      - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
