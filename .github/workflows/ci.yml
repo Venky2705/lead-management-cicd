@@ -1,4 +1,4 @@
-name: Docker CI/CD
+name: Lead Management CI
 
 on:
   push:
@@ -6,14 +6,11 @@ on:
       - main
 
 jobs:
-
-  test-and-build:
-
+  test:
     runs-on: ubuntu-latest
 
     steps:
-
-      - name: Checkout
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -29,7 +26,7 @@ jobs:
         run: |
           python -m pytest -v
 
-            - name: Build Docker Image
+      - name: Build Docker Image
         run: |
           docker build -t lead-management-cicd:v1 .
 
